@@ -1,0 +1,60 @@
+/* Our Room page */
+
+/* Room type cards: photo left, details right */
+.rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5); }
+.rooms-card {
+  display: grid; grid-template-columns: 0.85fr 1.15fr; overflow: hidden;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+}
+.rooms-card__media { position: relative; min-height: 260px; overflow: hidden; }
+.rooms-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Keep the wardrobe + nearest bed in frame */
+.rooms-card__media--left img { object-position: left center; }
+.rooms-card__body { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-5); min-width: 0; }
+.rooms-card__body h3 { font-size: var(--fs-h4); }
+.rooms-card__facts { display: flex; flex-wrap: wrap; gap: 6px var(--s-4); font-size: var(--fs-sm); color: var(--forest-800); }
+.rooms-card__facts li { display: inline-flex; align-items: center; gap: 8px; }
+.rooms-card__facts svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+.rooms-card .chips { gap: 6px; }
+.rooms-card .chips li { padding: 3px 11px; font-size: var(--fs-xs); background: var(--cream); }
+.rooms-card .link-arrow { margin-top: auto; padding-top: var(--s-1); }
+
+/* "All facilities" disclosure: custom chevron replaces the default marker */
+.rooms-card__more summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  list-style: none; cursor: pointer; font-size: var(--fs-sm); color: var(--forest-700);
+  text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px;
+}
+.rooms-card__more summary::-webkit-details-marker { display: none; }
+.rooms-card__more summary::after {
+  content: ""; width: 7px; height: 7px; margin-top: -3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform var(--t-fast);
+}
+.rooms-card__more[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.rooms-card__more summary:hover { color: var(--forest-900); }
+.rooms-card__more summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.rooms-card__more .chips { padding-top: var(--s-1); }
+
+/* Stay details: property checklist + travel panel */
+.rooms-stay { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-6); align-items: stretch; }
+.rooms-stay > * { min-width: 0; }
+.rooms-stay p { max-width: 62ch; }
+.rooms-stay h2 + p { margin-top: var(--s-3); }
+.rooms-stay .checks { margin-top: var(--s-5); }
+.rooms-stay .panel h3 { margin-bottom: var(--s-2); }
+.rooms-stay .icon-list { margin-block: var(--s-4) 0; }
+
+@media (max-width: 1100px) {
+  .rooms-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) {
+  .rooms-stay { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .rooms-card { grid-template-columns: 1fr; }
+  .rooms-card__media { min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rooms-card__more summary::after { transition: none; }
+}

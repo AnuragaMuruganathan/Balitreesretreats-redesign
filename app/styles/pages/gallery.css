@@ -1,0 +1,16 @@
+/* Gallery page */
+.gallery-page__head { margin-bottom: var(--s-5); }
+.gallery-page__head h1 { font-size: var(--fs-h1); }
+
+/* Wide tiles take their height from the squares in their row. */
+.gallery-page__grid .gallery__item--wide img { position: absolute; inset: 0; }
+
+/* GalleryGrid packs rows of 4 cells, so keep 4 columns on tablets (main.css drops .gallery to 3)
+   and 2 on phones; wide tiles always start on an even cell, so both stay hole-free. */
+@media (max-width: 960px) {
+  .gallery.gallery-page__grid { grid-template-columns: repeat(4, 1fr); gap: var(--s-2, 8px); }
+}
+@media (max-width: 640px) {
+  .gallery.gallery-page__grid { grid-template-columns: 1fr 1fr; }
+  .gallery-page__grid .gallery__item--wide { aspect-ratio: 2 / 1; }
+}

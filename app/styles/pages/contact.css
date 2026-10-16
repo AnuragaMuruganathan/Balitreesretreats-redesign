@@ -1,0 +1,48 @@
+/* Contact page */
+.contact-hero { padding-top: var(--s-7); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--s-7); align-items: stretch; }
+.contact-grid > * { min-width: 0; }
+.contact-intro { display: flex; flex-direction: column; }
+.contact-intro h1 { font-size: var(--fs-h1); }
+.contact-intro__text { margin-top: var(--s-4); max-width: 480px; font-size: var(--fs-lg); }
+
+/* Photo fills whatever height the form leaves beside the cards (desktop only) */
+.contact-intro__photo { display: none; }
+
+.contact-form__title { font-size: var(--fs-h3); }
+.form .contact-form__msg { min-height: 120px; }
+
+/* Desktop: keep the whole opening (intro + form) within one screen */
+@media (min-width: 961px) {
+  .contact-intro .contact-cards { grid-template-columns: 1fr 1fr; margin-top: clamp(14px, 2.4svh, 24px); }
+  .contact-intro .contact-card:last-child { grid-column: 1 / -1; }
+  .contact-intro__text { margin-top: clamp(8px, 1.6svh, 16px); }
+  .contact-intro__photo { display: block; flex: 1 1 0; min-height: 140px; margin-top: clamp(14px, 2.4svh, 24px); }
+  .contact-intro__photo img { object-position: center 60%; }
+  .contact-grid > .form { padding: clamp(18px, 3svh, 32px); }
+}
+/* Form stretches to the left column's height; the message box takes the extra room */
+@media (min-width: 961px) {
+  .contact-grid > .form { display: flex; flex-direction: column; }
+  .contact-grid > .form .form-grid { flex: 1; grid-template-rows: auto auto 1fr; }
+  .contact-grid > .form .field:has(.contact-form__msg) { grid-template-rows: auto 1fr; }
+  .form .contact-form__msg { height: 100%; }
+}
+
+/* Location: linked address, drive times and a Maps button beside the map */
+.contact-location__text { margin-top: var(--s-3); }
+.contact-location__text a { color: var(--forest-700); text-decoration: underline; text-underline-offset: 3px; }
+.contact-location__text a:hover { color: var(--forest-600); }
+.contact-map { min-height: 340px; }
+.contact-map iframe { z-index: 1; }
+.contact-map__fallback {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: var(--forest-700); font-weight: 600; text-decoration: none;
+}
+.contact-map__fallback svg { width: 22px; height: 22px; color: var(--gold); }
+
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: 1fr; gap: var(--s-6); }
+  .contact-hero { padding-top: var(--s-6); }
+  .contact-map { min-height: 320px; }
+}

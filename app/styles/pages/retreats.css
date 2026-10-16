@@ -1,0 +1,64 @@
+/* Retreats page — page-specific layout helpers (prefix: .retreats-) */
+
+.retreats-head { padding-block: var(--s-7) var(--section); }
+.retreats-head .section-head--split { margin-bottom: var(--s-6); }
+.retreats-head .section-head--split p { color: var(--text); font-size: var(--fs-lg); }
+.retreats-head .btn-row { margin-top: var(--s-4); }
+
+/* Overview facts under the intro (labels in forest for AA contrast) */
+.retreats-facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); margin-top: var(--s-5); }
+.retreats-facts li { padding: var(--s-4); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); }
+.retreats-facts small { display: block; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--forest-700); }
+.retreats-facts span { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--forest-800); }
+
+/* Included / not included */
+.retreats-incl { display: grid; grid-template-columns: 1.65fr 1fr; gap: var(--s-5); align-items: start; }
+.retreats-incl > * { min-width: 0; }
+
+/* Accommodation: facilities sit in the copy column */
+.retreats-facilities__title { margin-block: var(--s-5) var(--s-3); font-size: var(--fs-h4); }
+
+/* Daily schedule: arrival + departure stacked beside the retreat days */
+.retreats-days { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); align-items: stretch; }
+.retreats-days > * { min-width: 0; }
+.retreats-days__stack { display: grid; gap: var(--s-4); align-content: start; }
+.retreats-days .panel { padding: var(--s-5); }
+.retreats-days__main { display: flex; flex-direction: column; }
+.retreats-days__main .timeline { margin-bottom: var(--s-4); }
+.retreats-days h3 { display: flex; align-items: center; gap: var(--s-3); font-size: var(--fs-h4); margin-bottom: var(--s-2); }
+.retreats-days h3 span {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--forest-700); color: #fff; font-size: var(--fs-sm); font-weight: 700;
+}
+.retreats-days h3 svg { width: 16px; height: 16px; }
+.retreats-note { display: flex; gap: var(--s-3); align-items: flex-start; margin-top: auto; font-size: var(--fs-sm); color: var(--muted); }
+.retreats-note svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--forest-700); }
+
+/* Weekly village activities: one compact table */
+.retreats-weekpanel { margin-top: var(--s-4); padding: var(--s-5); }
+.retreats-weekpanel h3 { font-size: var(--fs-h4); margin-bottom: var(--s-2); }
+.retreats-week { display: grid; }
+.retreats-week li { display: grid; grid-template-columns: 110px 1.2fr 1fr; gap: var(--s-4); padding-block: 9px; border-bottom: 1px dashed var(--line); font-size: var(--fs-sm); }
+.retreats-week li:last-child { border-bottom: 0; }
+.retreats-week strong { color: var(--forest-700); }
+.retreats-week time { font-weight: 700; color: var(--forest-700); font-variant-numeric: tabular-nums; margin-right: 8px; }
+.retreats-extras { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+
+/* Enquiry */
+.retreats-enquiry { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--s-7); align-items: start; }
+.retreats-enquiry > * { min-width: 0; }
+.retreats-enquiry .icon-list { margin-block: var(--s-5) 0; }
+.retreats-enquiry .contact-cards > :nth-child(3):last-child { grid-column: 1 / -1; }
+
+@media (max-width: 960px) {
+  .retreats-incl, .retreats-enquiry, .retreats-days { grid-template-columns: 1fr; }
+  .retreats-enquiry { gap: var(--s-6); }
+  /* one column: arrival, retreat days, departure */
+  .retreats-days__stack { display: contents; }
+  .retreats-days__main { order: 2; }
+  .retreats-days__stack > :last-child { order: 3; }
+}
+@media (max-width: 640px) {
+  .retreats-facts { grid-template-columns: 1fr; }
+  .retreats-week li { grid-template-columns: 1fr; gap: 2px; }
+}

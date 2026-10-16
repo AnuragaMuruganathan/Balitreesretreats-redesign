@@ -1,0 +1,61 @@
+/* About page — page-specific layout only; everything else comes from main.css */
+
+.about-hero { padding-block: var(--s-6) calc(var(--s-6) + 24px); }
+.about-hero .eyebrow { margin-bottom: 0; }
+.about-hero h1 { margin-top: var(--s-2); }
+
+/* Stats bar tucked up under the hero */
+.about-stats { position: relative; z-index: 2; margin-top: -32px; }
+
+.about-story__copy h2 + p { margin-top: var(--s-3); }
+.about-story__copy .checks { margin-top: var(--s-4); }
+.about-story__note {
+  display: flex; gap: var(--s-4); align-items: flex-start; margin-top: var(--s-5);
+  padding: var(--s-4) var(--s-5); border-radius: var(--r-md);
+  background: var(--cream-2); border: 1px solid var(--cream-3); font-size: var(--fs-sm);
+}
+.about-story__note svg { flex: none; width: 24px; height: 24px; color: var(--gold); margin-top: 2px; }
+
+/* What makes us special: 5 tiles + 1 photo in a full 3 x 2 grid; equal rows, the photo fills its cell */
+.about-special { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: var(--s-4); }
+.about-special .tile { background: var(--paper); }
+.about-special__photo { position: relative; min-height: 0; overflow: hidden; border-radius: var(--r-md); box-shadow: var(--shadow-sm); }
+.about-special__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Panel sizes to its content; the photo is capped so neither side leaves empty space */
+.about-philosophy .split { align-items: center; }
+.about-philosophy .media { aspect-ratio: 4 / 3; max-height: 400px; }
+.about-philosophy__copy { position: relative; isolation: isolate; overflow: hidden; }
+.about-philosophy__copy::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("/assets/img/leaf-corner.webp") right 0 top 0 / 120px auto no-repeat; opacity: 0.5;
+}
+.about-philosophy blockquote { margin: var(--s-3) 0 0; }
+.about-philosophy .chips { margin-top: var(--s-5); }
+
+/* Travel: three equal panels */
+.about-travel__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+.about-travel .panel { padding: var(--s-5); }
+.about-travel .panel h3 { display: flex; align-items: center; gap: var(--s-3); font-size: var(--fs-h4); margin-bottom: var(--s-3); }
+.about-travel .panel h3 svg { flex: none; width: 24px; height: 24px; color: var(--gold); }
+.about-travel .panel p { font-size: var(--fs-sm); }
+.about-travel .panel p + p { margin-top: var(--s-2); }
+.about-travel .icon-list { margin-block: var(--s-4) 0; }
+.about-travel h3 + p { margin-top: 0; }
+.about-travel__block + .about-travel__block { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px dashed var(--line); }
+.about-travel__photo { position: relative; min-height: 240px; overflow: hidden; border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+.about-travel__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 960px) {
+  .about-hero { padding-block: var(--s-6) calc(var(--s-6) + 16px); }
+  .about-stats { margin-top: -24px; }
+  .about-special { grid-template-columns: 1fr 1fr; }
+  .about-travel__grid { grid-template-columns: 1fr 1fr; }
+  .about-travel__photo { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .about-special { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .about-special__photo { min-height: 220px; }
+  .about-philosophy__copy::before { opacity: 0.15; }
+  .about-travel__grid { grid-template-columns: 1fr; }
+}

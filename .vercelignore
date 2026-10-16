@@ -1,0 +1,6 @@
+# Vercel builds from source, so never upload local build output or deps.
+node_modules
+.next
+out
+*.tsbuildinfo
+scripts/convert.py
